@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>API Documentation - elweshaq</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
+  <style>
+    :root {
+      --primary-color: #000000;
+      --secondary-color: #ffffff;
+      --text-color: #1a1a1a;
+      --background-color: #f8f8f8;
+      --card-bg: #ffffff;
+      --border-color: #e0e0e0;
+      --hover-color: #f5f5f5;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
+      background: linear-gradient(135deg, #f8f8f8 0%, #ffffff 100%);
+      color: var(--text-color);
+      min-height: 100vh;
+      padding: 30px 20px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding: 40px 30px;
+      background: var(--card-bg);
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .logo {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      border: 2px solid var(--border-color);
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    h1 {
+      font-size: 32px;
+      color: var(--primary-color);
+      margin-bottom: 12px;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      color: #666666;
+      font-size: 15px;
+    }
+
+    .endpoint-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border-color);
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .endpoint-card:hover {
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .method {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 12px;
+      margin-left: 10px;
+      text-transform: uppercase;
+    }
+
+    .method.post {
+      background: #000000;
+      color: white;
+    }
+
+    .method.get {
+      background: #ffffff;
+      color: #000000;
+      border: 1.5px solid #000000;
+    }
+
+    .method.delete {
+      background: #666666;
+      color: white;
+    }
+
+    .endpoint-title {
+      font-size: 20px;
+      margin-bottom: 12px;
+      color: var(--text-color);
+      font-weight: 600;
+    }
+
+    .endpoint-path {
+      font-family: 'Courier New', monospace;
+      background: var(--hover-color);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 15px 0;
+      border-right: 3px solid var(--primary-color);
+      color: #333333;
+      font-size: 14px;
+    }
+
+    .endpoint-description {
+      color: #666666;
+      margin: 15px 0;
+      line-height: 1.7;
+    }
+
+    .params-section, .response-section {
+      margin-top: 24px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--primary-color);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .param-item {
+      background: var(--hover-color);
+      padding: 14px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      border-right: 2px solid var(--border-color);
+    }
+
+    .param-name {
+      font-weight: 600;
+      color: #333333;
+      font-family: 'Courier New', monospace;
+    }
+
+    .param-type {
+      color: #666666;
+      font-size: 12px;
+      margin-right: 10px;
+      font-weight: 500;
+    }
+
+    .code-block {
+      background: var(--primary-color);
+      color: var(--secondary-color);
+      padding: 18px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 12px 0;
+      border: 1px solid var(--border-color);
+    }
+
+    .code-block pre {
+      margin: 0;
+      color: var(--secondary-color);
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .example-section {
+      margin-top: 32px;
+      padding: 24px;
+      background: var(--hover-color);
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .back-btn {
+      display: inline-block;
+      background: var(--primary-color);
+      color: var(--secondary-color);
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      margin-bottom: 24px;
+      transition: all 0.2s ease;
+      font-weight: 500;
+    }
+
+    .back-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    @media (max-width: 768px) {
+      .endpoint-path {
+        font-size: 12px;
+        word-break: break-all;
+      }
+      
+      .endpoint-card {
+        padding: 20px;
+      }
+      
+      .header {
+        padding: 30px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo"><img src="logo.jpg" alt="Logo"></div>
+      <h1>توثيق API - elweshaq</h1>
+      <p class="subtitle">API لإنشاء وإدارة جلسات WhatsApp</p>
+    </div>
+
+    <a href="/" class="back-btn">
+      <i class="fas fa-arrow-right"></i> العودة للصفحة الرئيسية
+    </a>
+
+    <div class="endpoint-card">
+      <div class="endpoint-title">
+        <span class="method post">POST</span>
+        إنشاء جلسة جديدة
+      </div>
+      <div class="endpoint-path">/api/create-session</div>
+      <div class="endpoint-description">
+        إنشاء جلسة WhatsApp جديدة والحصول على كود الربط (Pair Code)
+      </div>
+
+      <div class="params-section">
+        <div class="section-title">
+          <i class="fas fa-code"></i> المعاملات (Body)
+        </div>
+        <div class="param-item">
+          <span class="param-type">string</span>
+          <span class="param-name">phone</span>
+          <div style="color: #666666; margin-top: 6px; font-size: 14px;">رقم الهاتف مع كود الدولة (مثال: 201012345678)</div>
+        </div>
+      </div>
+
+      <div class="response-section">
+        <div class="section-title">
+          <i class="fas fa-check-circle"></i> الاستجابة
+        </div>
+        <div class="code-block">
+          <pre>{
+  "success": true,
+  "sessionId": "session_1234567890_abc123",
+  "pairCode": "1234-5678",
+  "message": "Pair code generated successfully"
+}</pre>
+        </div>
+      </div>
+
+      <div class="example-section">
+        <div class="section-title">
+          <i class="fas fa-terminal"></i> مثال باستخدام cURL
+        </div>
+        <div class="code-block">
+          <pre>curl -X POST https://your-domain.replit.app/api/create-session \
+  -H "Content-Type: application/json" \
+  -d '{"phone": "201012345678"}'</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="endpoint-card">
+      <div class="endpoint-title">
+        <span class="method get">GET</span>
+        فحص حالة الجلسة
+      </div>
+      <div class="endpoint-path">/api/session-status/:sessionId</div>
+      <div class="endpoint-description">
+        فحص حالة جلسة معينة ومعرفة إذا كانت جاهزة أم لا
+      </div>
+
+      <div class="params-section">
+        <div class="section-title">
+          <i class="fas fa-route"></i> معاملات المسار
+        </div>
+        <div class="param-item">
+          <span class="param-type">string</span>
+          <span class="param-name">sessionId</span>
+          <div style="color: #666666; margin-top: 6px; font-size: 14px;">معرف الجلسة الذي حصلت عليه من create-session</div>
+        </div>
+      </div>
+
+      <div class="response-section">
+        <div class="section-title">
+          <i class="fas fa-check-circle"></i> الاستجابة
+        </div>
+        <div class="code-block">
+          <pre>{
+  "success": true,
+  "sessionId": "session_1234567890_abc123",
+  "ready": true,
+  "hasCredentials": true,
+  "createdAt": 1730213456789
+}</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="endpoint-card">
+      <div class="endpoint-title">
+        <span class="method get">GET</span>
+        الحصول على ملف الجلسة (JSON)
+      </div>
+      <div class="endpoint-path">/api/get-session/:sessionId</div>
+      <div class="endpoint-description">
+        الحصول على بيانات الجلسة كـ JSON بعد إتمام عملية الربط
+      </div>
+
+      <div class="params-section">
+        <div class="section-title">
+          <i class="fas fa-route"></i> معاملات المسار
+        </div>
+        <div class="param-item">
+          <span class="param-type">string</span>
+          <span class="param-name">sessionId</span>
+          <div style="color: #666666; margin-top: 6px; font-size: 14px;">معرف الجلسة</div>
+        </div>
+      </div>
+
+      <div class="response-section">
+        <div class="section-title">
+          <i class="fas fa-check-circle"></i> الاستجابة
+        </div>
+        <div class="code-block">
+          <pre>{
+  "success": true,
+  "sessionId": "session_1234567890_abc123",
+  "credentials": { /* session data */ },
+  "message": "Session retrieved successfully"
+}</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="endpoint-card">
+      <div class="endpoint-title">
+        <span class="method get">GET</span>
+        تحميل ملف الجلسة
+      </div>
+      <div class="endpoint-path">/api/download-session/:sessionId</div>
+      <div class="endpoint-description">
+        تحميل ملف creds.json مباشرة
+      </div>
+
+      <div class="params-section">
+        <div class="section-title">
+          <i class="fas fa-route"></i> معاملات المسار
+        </div>
+        <div class="param-item">
+          <span class="param-type">string</span>
+          <span class="param-name">sessionId</span>
+          <div style="color: #666666; margin-top: 6px; font-size: 14px;">معرف الجلسة</div>
+        </div>
+      </div>
+
+      <div class="response-section">
+        <div class="section-title">
+          <i class="fas fa-download"></i> الاستجابة
+        </div>
+        <div style="color: #666666; padding: 16px; background: var(--hover-color); border-radius: 8px;">
+          يتم تحميل ملف creds.json مباشرة
+        </div>
+      </div>
+    </div>
+
+    <div class="endpoint-card">
+      <div class="endpoint-title">
+        <span class="method delete">DELETE</span>
+        حذف الجلسة
+      </div>
+      <div class="endpoint-path">/api/delete-session/:sessionId</div>
+      <div class="endpoint-description">
+        حذف جلسة وتنظيف الملفات المرتبطة بها
+      </div>
+
+      <div class="params-section">
+        <div class="section-title">
+          <i class="fas fa-route"></i> معاملات المسار
+        </div>
+        <div class="param-item">
+          <span class="param-type">string</span>
+          <span class="param-name">sessionId</span>
+          <div style="color: #666666; margin-top: 6px; font-size: 14px;">معرف الجلسة</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="endpoint-card">
+      <div class="endpoint-title">
+        <span class="method get">GET</span>
+        عرض جميع الجلسات النشطة
+      </div>
+      <div class="endpoint-path">/api/sessions</div>
+      <div class="endpoint-description">
+        الحصول على قائمة بجميع الجلسات النشطة حالياً
+      </div>
+
+      <div class="response-section">
+        <div class="section-title">
+          <i class="fas fa-check-circle"></i> الاستجابة
+        </div>
+        <div class="code-block">
+          <pre>{
+  "success": true,
+  "count": 2,
+  "sessions": [
+    {
+      "sessionId": "session_xxx",
+      "phone": "201012345678",
+      "ready": true,
+      "createdAt": 1730213456789
+    }
+  ]
+}</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="example-section">
+      <div class="section-title">
+        <i class="fas fa-lightbulb"></i> مثال كامل للاستخدام
+      </div>
+      <div class="code-block">
+        <pre>// 1. إنشاء جلسة جديدة
+const createSession = await fetch('/api/create-session', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ phone: '201012345678' })
+});
+const data = await createSession.json();
+console.log('Pair Code:', data.pairCode);
+console.log('Session ID:', data.sessionId);
+
+// 2. انتظر حتى يقوم المستخدم بإدخال الكود في WhatsApp
+// ثم افحص حالة الجلسة
+
+// 3. الحصول على ملف الجلسة
+const session = await fetch(`/api/get-session/${data.sessionId}`);
+const sessionData = await session.json();
+console.log('Session credentials:', sessionData.credentials);</pre>
+      </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 50px; padding: 24px; color: #999999;">
+      <p>© 2025 elweshaq - API Documentation</p>
+    </div>
+  </div>
+</body>
+</html>
